@@ -1,0 +1,8 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+/*-preview.jpg
+/compare.jpg
+/eyes-compare.jpg
+/assets/poses.svg

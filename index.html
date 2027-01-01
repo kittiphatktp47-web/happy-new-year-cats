@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a123b">
+  <link rel="icon" href="data:,">
+  <title>Happy New Year 2027 ♡ ถึงคนโปรดของเรา</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="greeting">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="intro">
+      <div class="year" aria-label="ปี 2027">2027</div>
+      <h1><span lang="en">Happy New Year</span> ตัวเอง</h1>
+      <p>ขอให้เป็นปีที่ดีของตัวเองนะคะ <span>มีความสุขมากๆ</span> <b aria-hidden="true">♡</b></p>
+    </div>
+    <section class="stage" aria-label="แมวดำกับแมวส้มเดินจับมือกัน ลากซ้ายขวาเพื่อหมุนฉาก">
+      <div id="world"></div>
+      <p id="speech" class="speech" aria-live="polite" hidden></p>
+      <div class="fallback" hidden>
+        <img src="./assets/cats-preview.jpg" alt="แมวดำกับแมวลายส้มถือพลุไฟ">
+      </div>
+    </section>
+    <div class="actions">
+      <button type="button" class="secondary" id="apologize" aria-label="ให้เหมียวไปง้อ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S2 14.9 2 8.6C2 3 8.7 1.5 12 6.5 15.3 1.5 22 3 22 8.6 22 14.9 12 21 12 21Z"/></svg>
+      </button>
+      <button type="button" class="primary" id="fireworks" aria-label="จุดพลุ">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15C15 20 13 24 8 29M16 9V4M11 11 7 7M9 15H4m7 4-3 2m13-10 4-4m-2 8h5m-7 4 4 4m-8-2 1 5"/><path fill="currentColor" stroke="none" d="m16 10 1.3 3.7L21 15l-3.7 1.3L16 20l-1.3-3.7L11 15l3.7-1.3Z"/><path d="M24 2v3m-1.5-1.5h3M4 22v4m-2-2h4m22-6v3m-1.5-1.5h3" stroke-width="1.3"/></svg>
+      </button>
+      <button type="button" class="secondary" id="dance" aria-label="เลือกท่าเต้น" aria-expanded="false" aria-controls="steps">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 17V6l11-3v12M9 10l11-3"/><g fill="currentColor"><ellipse cx="6" cy="17.7" rx="3" ry="2.5"/><ellipse cx="17" cy="15.6" rx="3" ry="2.5"/></g>
+          <path d="M4 5v4M2 7h4" stroke-width="1.4"/>
+        </svg>
+      </button>
+      <button class="secondary letter" id="open-wish" type="button" aria-label="จดหมายถึงตัวเอง">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/><path fill="currentColor" stroke="none" d="M12 16s-4-2.6-4-5a2.2 2.2 0 0 1 4-1 2.2 2.2 0 0 1 4 1c0 2.4-4 5-4 5Z"/></svg>
+      </button>
+    </div>
+    <div id="steps" role="group" aria-label="เลือกท่าเต้น" hidden>
+      <button data-step="walk" aria-pressed="true" aria-label="เดินจับมือ"><img src="./assets/walk.webp" alt="" width="440" height="320" draggable="false"></button>
+      <button data-step="waltz" aria-pressed="false" aria-label="ลีลาศ"><img src="./assets/waltz.webp" alt="" width="440" height="320" draggable="false"><svg class="twirl" aria-hidden="true" viewBox="0 0 100 70"><path d="M15 50C-6 73 105 69 87 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="m80 51 4-10 11 7Z"/></svg></button>
+      <button data-step="date" aria-pressed="false" aria-label="เต้นคู่เดต"><img src="./assets/date.webp" alt="" width="440" height="320" draggable="false"><svg class="notes" aria-hidden="true" viewBox="0 0 100 70"><path d="M49 14V6l8-2v9" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="47" cy="14.5" rx="3.1" ry="2.7"/><ellipse cx="55" cy="13" rx="3.1" ry="2.7"/></svg></button>
+    </div>
+    <nav id="picker" aria-label="เลือกแบบแมว" hidden></nav>
+  </main>
+  <dialog id="wish" aria-labelledby="letter-title">
+    <button class="close" type="button" id="close-wish" aria-label="ปิดจดหมาย">×</button>
+    <img class="letter-cats" src="./assets/letter-cats.svg" alt="">
+    <h2 id="letter-title" lang="en">To Your</h2>
+    <div class="letter-rule" aria-hidden="true">♥</div>
+    <p>เค้าขอโทษนะคะ สำหรับหลาย ๆ เรื่อง<br>
+      ที่เค้าทำให้ตัวเองไม่สบายใจและเสียใจ<br>
+      เค้ารู้สึกผิดจริง ๆ กับสิ่งที่เค้าทำไป</p>
+    <p class="signoff">เค้าอยากง้อตัวเอง<br>เค้าอยากคืนดีกับตัวเองนะคะ♡</p>
+    <button type="button" id="back-to-cats">กลับไปหาเหมียว</button>
+  </dialog>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
